@@ -220,6 +220,24 @@ function tick(){let d=Math.max(0,EV-Date.now())/1e3;[86400,3600,60,1].forEach((u
 if(Date.now()>=EV&&!zeroDone){zeroDone=true;try{if(localStorage.getItem('z26doom'))return;localStorage.setItem('z26doom','1')}catch(e){}celebrate()}}
 function celebrate(){const z=document.createElement('div');z.id='zero';z.innerHTML='<div class="z1">¡DOOMSDAY!</div><div class="z2">LA FIESTA COMIENZA</div>';document.body.appendChild(z);let n=0;const t=setInterval(()=>{boom(Math.random()*innerWidth,innerHeight*(.2+Math.random()*.4),80);if(++n>8)clearInterval(t)},380);const x=()=>{z.style.transition='opacity .5s';z.style.opacity=0;setTimeout(()=>z.remove(),520)};z.onclick=x;setTimeout(x,6500)}
 /* tintileo: de rato en rato la invitación "se convierte" en Iron Man y vuelve a Doom */
+function setIron(on,eyes){
+  const f=$('#fig');
+  if(!f)return;
+  document.body.classList.toggle('iron',!!on);
+  f.classList.toggle('iron',!!on);
+  f.classList.toggle('gl',!!on);
+  f.classList.toggle('eyes',!!eyes&&!on)
+}
+
+async function tint(){
+  if(document.hidden||tint.b||!$('#fig'))return;
+  tint.b=1;
+  for(const s of [[1,90],[0,60],[1,90],[0,60],[1,700],[0,80],[1,60]])
+    await (setIron(s[0]),wait(s[1]));
+  setIron(0);
+  tint.b=0
+}
+
 async function glint(){
   if(document.hidden||tint.b||!$('#fig'))return;
   tint.b=1;
@@ -238,6 +256,7 @@ function startTint(){
   setInterval(tint,2500);
   setTimeout(()=>setInterval(glint,3000),1000)
 }
+
 /* arranque */
 intro().catch(()=>{rescue()});
 </script></body></html>
