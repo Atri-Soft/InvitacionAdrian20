@@ -5,9 +5,9 @@
 <meta name="theme-color" content="#030806">
 <meta name="description" content="Estás invitado a mi cumpleaños. Viernes 11 de diciembre · 19:30 hrs.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Estás invitado ▶ Mi cumpleaños">
+<meta property="og:title" content="Estás invitado ▶ Cumpleaños de Adrian · 20 años">
 <meta property="og:description" content="Doomsday llegó a mi cumpleaños. Viernes 11 de diciembre · 19:30 hrs.">
-<!-- IMPORTANTE: cambia REPO por el nombre de tu repositorio y sube og.png e icon.png (WhatsApp necesita URL absoluta) -->
+<!-- Sube og.png e icon.png al repositorio InvitacionAdrian20 (WhatsApp necesita la URL absoluta) -->
 <meta property="og:image" content="https://atri-soft.github.io/InvitacionAdrian20/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -43,7 +43,8 @@ main{max-width:520px;margin:auto;padding:0 16px calc(60px + env(safe-area-inset-
 @keyframes fl{50%{transform:translateY(-8px)}}@keyframes au{50%{opacity:.5;transform:scale(1.07)}}@keyframes gl{0%{transform:translate(-4px,1px)}100%{transform:translate(4px,-1px)}}
 .eb{font:10px/1.7 var(--px);color:var(--acc);text-shadow:0 0 10px var(--glow);letter-spacing:1px}
 .big{font:clamp(22px,7.6vw,40px)/1.2 var(--px);color:#fff;text-shadow:3px 3px 0 var(--acc2),6px 6px 0 #000,0 0 26px var(--glow);margin:12px 0 10px;letter-spacing:-1px}
-.nm{font:clamp(13px,4vw,17px)/1.6 var(--px);color:var(--acc);text-shadow:2px 2px 0 #000}
+.nm{font:clamp(30px,10.4vw,54px)/1.1 var(--px);color:var(--acc);text-shadow:3px 3px 0 #000,0 0 28px var(--glow),0 0 54px var(--glow);letter-spacing:-1px;margin-top:2px}
+.age{display:inline-block;margin-top:18px;font:10px/1 var(--px);color:#02130a;background:var(--acc);padding:10px 14px;border:3px solid #000;box-shadow:inset -3px -3px 0 var(--acc2),inset 3px 3px 0 rgba(255,255,255,.55),4px 4px 0 #000}
 .cue{margin-top:30px;font:14px var(--px);color:var(--acc);animation:cu 1.4s steps(3) infinite}@keyframes cu{50%{transform:translateY(8px)}}
 /* ventanas */
 .sec{padding:62px 0 4px}
@@ -90,7 +91,7 @@ var HOLD=true;
 function rescue(){var i=document.getElementById('intro');if(i)i.remove();document.body.classList.add('go');HOLD=false;try{boot()}catch(e){}document.querySelectorAll('.rv').forEach(function(e){e.classList.add('on')})}
 addEventListener('error',function(){try{rescue()}catch(e){}});
 /* ====== CONFIGURACIÓN ====== */
-const C={name:'Adrian',eventISO:'2026-12-11T19:30:00-04:00',place:'Salón La Rochelle',
+const C={name:'Adrian',age:20,eventISO:'2026-12-11T19:30:00-04:00',place:'Salón La Rochelle',
 mapsUrl:'https://maps.app.goo.gl/rf53rsNsn7NVT9LLA',lat:-17.396082,lng:-66.164566/* pega aquí las coordenadas exactas del salón */,
 phone:'59169526914',icon:'https://i.imgur.com/Ofcaqug.png'};
 const IMG={iron:'https://i.imgur.com/JsGWamB.png',doom:'https://i.imgur.com/5IBP4Qp.png',laugh:'https://i.imgur.com/1t9xhyl.png',eyes:'https://i.imgur.com/KuH7Ulr.png'};
@@ -139,9 +140,11 @@ const by=(t<1400?lerp(by0,by1,eO(t/1400)):by1)+bob+dy;
 /* aura Doom */
 if(t>=3300){const ag=g.createRadialGradient(w/2,by-Hfig*.5,0,w/2,by-Hfig*.5,Hfig*.75);ag.addColorStop(0,'rgba(53,255,122,.30)');ag.addColorStop(1,'rgba(53,255,122,0)');g.fillStyle=ag;g.fillRect(0,0,w,h)}
 const R0={x:w/2-IM[key].naturalWidth*sc*mult/2,y:by-IM[key].naturalHeight*sc*mult,W:IM[key].naturalWidth*sc*mult,H:IM[key].naturalHeight*sc*mult};
-/* chorros de Iron Man (detrás de la figura) */
-if(t<3000){const n=t<1400?3:2;FIG.jets.forEach(j=>{for(let k=0;k<n;k++)J.push({x:R0.x+R0.W*j[0]+(Math.random()-.5)*5*u,y:R0.y+R0.H*j[1],vx:(Math.random()-.5)*.5*u,vy:(2.6+Math.random()*2.6)*u,l:1,s:(3+Math.random()*3)*u})})}
-for(let i=J.length-1;i>=0;i--){const p=J[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=.034*dt;if(p.l<=0){J.splice(i,1);continue}g.globalAlpha=Math.min(1,p.l*1.4);g.fillStyle=p.l>.7?'#fff6c8':p.l>.45?'#ffd24a':p.l>.2?'#ff8a1e':'#c8321a';g.fillRect(Math.round(p.x),Math.round(p.y),Math.round(p.s),Math.round(p.s))}g.globalAlpha=1;
+/* propulsores de Iron Man: fuego azul continuo, en línea recta (detrás de la figura) */
+if(t<3050){const k=1-sm(2700,3050,t),len0=(t<1400?.3:.2)*Hfig*k,fl=.86+.14*hs(Math.floor(t/45)),px=Math.max(2,Math.round(3*u));
+FIG.jets.forEach((j,ji)=>{const x0=R0.x+R0.W*j[0],y0=R0.y+R0.H*j[1],L=len0*fl*(ji<2?1:.82),steps=Math.max(2,Math.round(L/px));
+const hg=g.createRadialGradient(x0,y0+L*.3,0,x0,y0+L*.3,Math.max(8,L*.55));hg.addColorStop(0,'rgba(110,200,255,.38)');hg.addColorStop(1,'rgba(110,200,255,0)');g.globalAlpha=k;g.fillStyle=hg;g.fillRect(x0-L,y0-L*.2,L*2,L*1.5);
+for(let s=0;s<steps;s++){const p=s/steps,wd=Math.max(2,Math.round((1-p*.8)*4))*px,jx=(hs(s*13+ji*3+Math.floor(t/60))-.5)*px*.7*p;g.globalAlpha=(1-p*.5)*k;g.fillStyle=p<.12?'#ffffff':p<.3?'#c4ecff':p<.55?'#59ccff':p<.8?'#2b8cff':'#1b5cff';g.fillRect(Math.round(x0-wd/2+jx),Math.round(y0+s*px),wd,px)}});g.globalAlpha=1}
 const R=fig(key,by,mult,alpha,dx,strips,t);
 /* brasas verdes alrededor de Doom */
 if(t>=3300&&t<9000){if(Math.random()<.7*dt)EM.push({x:R.x+R.W*(.15+Math.random()*.7),y:by-Math.random()*R.H*.3,vx:(Math.random()-.5)*.4*u,vy:-(.6+Math.random()*1.3)*u,l:1,s:(2+Math.random()*3)*u})}
@@ -151,12 +154,21 @@ if(t>=4000&&t<7200){const ph=(t-4000)/1000,pk=Math.floor(ph*3.4);if(pk!==lastPk)
 if(hs(Math.floor(t/90)+11)>.93){g.fillStyle='rgba(200,255,220,.16)';g.fillRect(-20,-20,w+40,h+40)}}
 g.font=Math.round(15*u)+'px "Press Start 2P","Courier New",monospace';g.textAlign='center';
 for(let i=TX.length-1;i>=0;i--){const p=TX[i],k=(t-p.t0)/800;if(k>1){TX.splice(i,1);continue}const yy=p.y-k*Hfig*.12;g.globalAlpha=1-k*k;g.fillStyle='#000';g.fillText(p.s,p.x+2*u,yy+2*u);g.fillStyle='#35ff7a';g.fillText(p.s,p.x,yy)}g.globalAlpha=1;
-/* rayos de los ojos que consumen la pantalla */
-if(t>=7200){const ex=FIG.eyes.map(e=>[R.x+R.W*e[0],R.y+R.H*e[1]]),mx=(ex[0][0]+ex[1][0])/2,my=(ex[0][1]+ex[1][1])/2,ch=sm(7200,7500,t),kb=sm(7500,9300,t),e=kb*kb*(3-2*kb),hyp=Math.hypot(w,h)*1.15;
-ex.forEach(p=>{const r=(7+ch*16+kb*50)*u,gg=g.createRadialGradient(p[0],p[1],0,p[0],p[1],r);gg.addColorStop(0,'rgba(234,255,240,1)');gg.addColorStop(.4,'rgba(53,255,122,.9)');gg.addColorStop(1,'rgba(53,255,122,0)');g.fillStyle=gg;g.fillRect(p[0]-r,p[1]-r,r*2,r*2)});
-if(kb>0){g.save();g.translate(mx,my);for(let i=0;i<30;i++){const a=i/30*6.283+hs(i)*.2,len=hyp*e*(.5+.7*hs(i+9)),wd=Math.max(2*u,14*u*(1-kb*.6));g.save();g.rotate(a);g.fillStyle='rgba(160,255,195,'+(.55*(1-kb*.5))+')';g.fillRect(0,-wd/2,len,wd);g.restore()}g.restore();
-const R2=Math.max(1,hyp*e),eg=g.createRadialGradient(mx,my,0,mx,my,R2);eg.addColorStop(0,'rgba(234,255,240,.95)');eg.addColorStop(.35,'rgba(80,255,140,.85)');eg.addColorStop(.8,'rgba(18,181,82,.7)');eg.addColorStop(1,'rgba(18,181,82,0)');g.fillStyle=eg;g.fillRect(-20,-20,w+40,h+40);
-const fl=sm(.78,1,kb);if(fl>0){g.globalAlpha=fl;const fg=g.createLinearGradient(0,0,0,h);fg.addColorStop(0,'#7dffa8');fg.addColorStop(1,'#12b552');g.fillStyle=fg;g.fillRect(-20,-20,w+40,h+40);g.globalAlpha=1}}}
+/* electricidad verde quebrada por toda la pantalla y un rayo final que lo cubre todo */
+if(t>=7200){const ex=FIG.eyes.map(e=>[R.x+R.W*e[0],R.y+R.H*e[1]]),mx=(ex[0][0]+ex[1][0])/2,my=(ex[0][1]+ex[1][1])/2,ch=sm(7200,7500,t),kb=sm(7500,9300,t),e=kb*kb*(3-2*kb),hyp=Math.hypot(w,h)*1.1,sT=Math.floor(t/65);
+ex.forEach(p=>{const r=(7+ch*16+kb*34)*u,gg=g.createRadialGradient(p[0],p[1],0,p[0],p[1],r);gg.addColorStop(0,'rgba(234,255,240,1)');gg.addColorStop(.4,'rgba(53,255,122,.9)');gg.addColorStop(1,'rgba(53,255,122,0)');g.fillStyle=gg;g.fillRect(p[0]-r,p[1]-r,r*2,r*2)});
+if(kb>0){const SK=[];
+const bolt=(x0,y0,ang,len,seed,wd,dep)=>{const n=Math.max(4,Math.round(len/(24*u)));let x=x0,y=y0,a=ang;const pts=[[x,y]];
+for(let i=1;i<=n;i++){a+=(hs(seed+i*3.7)-.5)*1.15;const sl=len/n*(.7+hs(seed+i*9.1)*.6);x+=Math.cos(a)*sl;y+=Math.sin(a)*sl;pts.push([x,y]);
+if(dep<2&&hs(seed+i*5.3)>.8)bolt(x,y,a+(hs(seed+i)>.5?1:-1)*(.5+hs(seed+i*2)*.7),len*.38,seed+i*17,wd*.55,dep+1)}SK.push({pts,wd})};
+const nb=Math.round(lerp(4,18,kb));
+for(let i=0;i<nb;i++){const o=ex[i%2],ang=i/nb*6.283+.35+hs(i*1.7)*.4,len=hyp*Math.min(1,e*1.25)*(.55+.5*hs(i+3));bolt(o[0],o[1],ang,len,i*31+sT*3.1,5*(.7+hs(i)*.6),0)}
+if(kb>.78){const kk=sm(.78,.9,kb);bolt(mx+(hs(sT)-.5)*w*.1,-30,1.5708,(h+60)*kk,sT*7.7+5,26,0);bolt(mx,my,1.5708+(hs(sT+2)-.5)*.5,h*kk,sT*5.9+1,18,0)}
+g.lineJoin='round';g.lineCap='round';
+g.strokeStyle='rgba(53,255,122,.34)';SK.forEach(s=>{g.lineWidth=s.wd*u*3.4;g.beginPath();s.pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke()});
+g.strokeStyle='rgba(215,255,228,.97)';SK.forEach(s=>{g.lineWidth=Math.max(1.5,s.wd*u*.9);g.beginPath();s.pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke()});
+if(hs(sT+9)>.72){g.fillStyle='rgba(190,255,215,.14)';g.fillRect(-20,-20,w+40,h+40)}
+const fl=sm(.84,1,kb);if(fl>0){g.globalAlpha=fl;const fg=g.createLinearGradient(0,0,0,h);fg.addColorStop(0,'#caffdc');fg.addColorStop(1,'#12b552');g.fillStyle=fg;g.fillRect(-20,-20,w+40,h+40);g.globalAlpha=1}}}
 }
 return{render,END:9300}}
 function loadImgs(){return Promise.all(Object.keys(IMG).map(k=>new Promise(r=>{const i=new Image();i.referrerPolicy='no-referrer';i.onload=()=>r([k,i]);i.onerror=()=>r([k,null]);i.src=IMG[k]}))).then(a=>{const o={};a.forEach(x=>o[x[0]]=x[1]);return o})}
@@ -189,7 +201,7 @@ const D=window.__IM&&window.__IM.doom,ar=D?D.naturalWidth+'/'+D.naturalHeight:'3
 const fecha=cap(dt.toLocaleDateString('es-BO',{timeZone:'America/La_Paz',weekday:'long',day:'numeric',month:'long',year:'numeric'}).replace(',','')),hora=dt.toLocaleTimeString('es-BO',{timeZone:'America/La_Paz',hour:'2-digit',minute:'2-digit',hour12:false});
 $('#app').innerHTML=`
 <section id="hero"><div class="fig" id="fig" style="aspect-ratio:${ar}"><img class="a" src="${IMG.doom}" alt="Dr. Doom" referrerpolicy="no-referrer" onerror="this.style.display='none'"><img class="b" src="${IMG.iron}" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none'"><img class="c" src="${IMG.eyes}" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
-<div class="eb rv">▶ ESTÁS INVITADO A MI</div><h1 class="big rv">CUMPLEAÑOS</h1><div class="nm rv">DE ${esc(C.name.toUpperCase())}</div><div class="cue">▼</div></section>
+<div class="eb rv">▶ ESTÁS INVITADO A MI</div><h1 class="big rv">CUMPLEAÑOS</h1><div class="nm rv">${esc(C.name.toUpperCase())}</div><div class="age rv">CUMPLO ${C.age} AÑOS</div><div class="cue">▼</div></section>
 <section class="sec"><div class="win rv"><div class="tt">DOOMSDAY</div><p class="lbl">LA FIESTA EMPIEZA EN</p><div class="cd">${['DÍAS','HRS','MIN','SEG'].map((l,i)=>`<div><b id="c${i}">00</b><span>${l}</span></div>`).join('')}</div></div></section>
 <section class="sec"><div class="win rv"><div class="tt">LA CITA</div>
 <div class="row"><i></i><div><small>FECHA</small><b>${esc(fecha)}</b></div></div>
@@ -211,7 +223,7 @@ function celebrate(){const z=document.createElement('div');z.id='zero';z.innerHT
 function setIron(on,eyes){const f=$('#fig');if(!f)return;document.body.classList.toggle('iron',!!on);f.classList.toggle('iron',!!on);f.classList.toggle('gl',!!on);f.classList.toggle('eyes',!!eyes&&!on)}
 async function tint(){if(document.hidden||tint.b||!$('#fig'))return;tint.b=1;for(const s of [[1,90],[0,60],[1,90],[0,60],[1,700],[0,80],[1,60]])await (setIron(s[0]),wait(s[1]));setIron(0);tint.b=0}
 async function glint(){if(document.hidden||tint.b||!$('#fig'))return;tint.b=1;setIron(0,1);await wait(260);setIron(0,0);tint.b=0}
-let tintOn=0;function startTint(){if(tintOn)return;tintOn=1;setTimeout(tint,6000);setInterval(tint,13000);setTimeout(()=>setInterval(glint,6500),3500)}
+let tintOn=0;function startTint(){if(tintOn)return;tintOn=1;setTimeout(tint,7000);setInterval(tint,16000);setTimeout(()=>setInterval(glint,9000),4500)}
 /* arranque */
 intro().catch(()=>{rescue()});
 </script></body></html>
