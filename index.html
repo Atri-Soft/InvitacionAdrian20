@@ -96,7 +96,7 @@ mapsUrl:'https://maps.app.goo.gl/rf53rsNsn7NVT9LLA',lat:-17.396082,lng:-66.16456
 phone:'59169526914',icon:'https://i.imgur.com/Ofcaqug.png'};
 const IMG={iron:'https://i.imgur.com/JsGWamB.png',doom:'https://i.imgur.com/5IBP4Qp.png',laugh:'https://i.imgur.com/1t9xhyl.png',eyes:'https://i.imgur.com/KuH7Ulr.png'};
 /* Ajustes del intro (fracciones del dibujo): alto de la figura, posición de los ojos y de los chorros de Iron Man */
-const FIG={h:.6,eyes:[[.44,.15],[.56,.15]],jets:[[.4,.97],[.6,.97],[.18,.66],[.82,.66]]};
+const FIG={h:.6,eyes:[[.44,.306],[.57,.306]],jets:[[.4,.97],[.6,.97],[.18,.66],[.82,.66]]};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const wait=t=>new Promise(r=>setTimeout(r,t)),pad=n=>String(n).padStart(2,'0');
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -171,6 +171,11 @@ if(hs(sT+9)>.72){g.fillStyle='rgba(190,255,215,.14)';g.fillRect(-20,-20,w+40,h+4
 const fl=sm(.84,1,kb);if(fl>0){g.globalAlpha=fl;const fg=g.createLinearGradient(0,0,0,h);fg.addColorStop(0,'#caffdc');fg.addColorStop(1,'#12b552');g.fillStyle=fg;g.fillRect(-20,-20,w+40,h+40);g.globalAlpha=1}}}
 }
 return{render,END:9300}}
+/* Detecta SOLA dónde están los ojos verdes en el frame "eyes" (si el navegador deja leer los píxeles); si no, usa FIG.eyes */
+function detectEyes(){return new Promise(r=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>{try{const w=i.naturalWidth,h=i.naturalHeight,c=mkCanvas(w,h),x=c.getContext('2d');x.drawImage(i,0,0);const d=x.getImageData(0,0,w,h).data,pts=[];
+for(let y=0;y<h*.55;y++)for(let xx=0;xx<w;xx++){const k=(y*w+xx)*4,R=d[k],G=d[k+1],B=d[k+2];if(d[k+3]>200&&G>225&&G>R+25&&G-B>50)pts.push([xx,y])}
+if(pts.length<4)return r(null);const mx=pts.reduce((s,p)=>s+p[0],0)/pts.length,L=pts.filter(p=>p[0]<mx),Q=pts.filter(p=>p[0]>=mx);if(L.length<2||Q.length<2)return r(null);
+const cen=a=>[a.reduce((s,p)=>s+p[0],0)/a.length/w,a.reduce((s,p)=>s+p[1],0)/a.length/h];r([cen(L),cen(Q)])}catch(e){r(null)}};i.onerror=()=>r(null);i.src=IMG.eyes+'?e=1'})}
 function loadImgs(){return Promise.all(Object.keys(IMG).map(k=>new Promise(r=>{const i=new Image();i.referrerPolicy='no-referrer';i.onload=()=>r([k,i]);i.onerror=()=>r([k,null]);i.src=IMG[k]}))).then(a=>{const o={};a.forEach(x=>o[x[0]]=x[1]);return o})}
 function boot(){if(boot.d)return;boot.d=1;try{build()}catch(e){console.error(e);rescue()}}
 function intro(){return new Promise(res=>{const o=$('#intro'),cv=$('#ic');let done=0;
@@ -182,7 +187,7 @@ if(!g)return abort();
 const dpr=Math.min(window.devicePixelRatio||1,2),w=innerWidth,h=innerHeight;cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
 $('#skip').onclick=finish;
 const fonts=document.fonts&&document.fonts.load?Promise.race([document.fonts.load('15px "Press Start 2P"'),wait(1500)]).catch(()=>{}):Promise.resolve();
-Promise.race([Promise.all([loadImgs(),fonts]).then(a=>a[0]),wait(6000).then(()=>null)]).then(IM=>{
+Promise.race([Promise.all([loadImgs(),fonts,Promise.race([detectEyes(),wait(2500).then(()=>null)])]).then(a=>{if(a[2])FIG.eyes=a[2];return a[0]}),wait(6000).then(()=>null)]).then(IM=>{
 if(!IM||Object.values(IM).some(i=>!i||!i.naturalWidth))return abort();
 window.__IM=IM;const I=mkIntro(g,w,h,dpr,IM);let t0=0,booted=0;
 const frame=ts=>{if(done)return;if(!t0)t0=ts;const t=ts-t0;I.render(Math.min(t,10000));
@@ -201,7 +206,7 @@ const D=window.__IM&&window.__IM.doom,ar=D?D.naturalWidth+'/'+D.naturalHeight:'3
 const fecha=cap(dt.toLocaleDateString('es-BO',{timeZone:'America/La_Paz',weekday:'long',day:'numeric',month:'long',year:'numeric'}).replace(',','')),hora=dt.toLocaleTimeString('es-BO',{timeZone:'America/La_Paz',hour:'2-digit',minute:'2-digit',hour12:false});
 $('#app').innerHTML=`
 <section id="hero"><div class="fig" id="fig" style="aspect-ratio:${ar}"><img class="a" src="${IMG.doom}" alt="Dr. Doom" referrerpolicy="no-referrer" onerror="this.style.display='none'"><img class="b" src="${IMG.iron}" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none'"><img class="c" src="${IMG.eyes}" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
-<div class="eb rv">▶ ESTÁS INVITADO A MI</div><h1 class="big rv">CUMPLEAÑOS</h1><div class="nm rv">${esc(C.name.toUpperCase())}</div><div class="age rv">${C.age} AÑOS</div><div class="cue">▼</div></section>
+<div class="eb rv">▶ ESTÁS INVITADO A MI</div><h1 class="big rv">CUMPLEAÑOS</h1><div class="nm rv">${esc(C.name.toUpperCase())}</div><div class="age rv">CUMPLO ${C.age} AÑOS</div><div class="cue">▼</div></section>
 <section class="sec"><div class="win rv"><div class="tt">DOOMSDAY</div><p class="lbl">LA FIESTA EMPIEZA EN</p><div class="cd">${['DÍAS','HRS','MIN','SEG'].map((l,i)=>`<div><b id="c${i}">00</b><span>${l}</span></div>`).join('')}</div></div></section>
 <section class="sec"><div class="win rv"><div class="tt">LA CITA</div>
 <div class="row"><i></i><div><small>FECHA</small><b>${esc(fecha)}</b></div></div>
@@ -220,43 +225,10 @@ function tick(){let d=Math.max(0,EV-Date.now())/1e3;[86400,3600,60,1].forEach((u
 if(Date.now()>=EV&&!zeroDone){zeroDone=true;try{if(localStorage.getItem('z26doom'))return;localStorage.setItem('z26doom','1')}catch(e){}celebrate()}}
 function celebrate(){const z=document.createElement('div');z.id='zero';z.innerHTML='<div class="z1">¡DOOMSDAY!</div><div class="z2">LA FIESTA COMIENZA</div>';document.body.appendChild(z);let n=0;const t=setInterval(()=>{boom(Math.random()*innerWidth,innerHeight*(.2+Math.random()*.4),80);if(++n>8)clearInterval(t)},380);const x=()=>{z.style.transition='opacity .5s';z.style.opacity=0;setTimeout(()=>z.remove(),520)};z.onclick=x;setTimeout(x,6500)}
 /* tintileo: de rato en rato la invitación "se convierte" en Iron Man y vuelve a Doom */
-function setIron(on,eyes){
-  const f=$('#fig');
-  if(!f)return;
-  document.body.classList.toggle('iron',!!on);
-  f.classList.toggle('iron',!!on);
-  f.classList.toggle('gl',!!on);
-  f.classList.toggle('eyes',!!eyes&&!on)
-}
-
-async function tint(){
-  if(document.hidden||tint.b||!$('#fig'))return;
-  tint.b=1;
-  for(const s of [[1,90],[0,60],[1,90],[0,60],[1,700],[0,80],[1,60]])
-    await (setIron(s[0]),wait(s[1]));
-  setIron(0);
-  tint.b=0
-}
-
-async function glint(){
-  if(document.hidden||tint.b||!$('#fig'))return;
-  tint.b=1;
-  setIron(0,1);
-  await wait(260);
-  setIron(0,0);
-  tint.b=0
-}
-
-let tintOn=0;
-
-function startTint(){
-  if(tintOn)return;
-  tintOn=1;
-  setTimeout(tint,2000);
-  setInterval(tint,6500);
-  setTimeout(()=>setInterval(glint,7000),4000)
-}
-
+function setIron(on,eyes){const f=$('#fig');if(!f)return;document.body.classList.toggle('iron',!!on);f.classList.toggle('iron',!!on);f.classList.toggle('gl',!!on);f.classList.toggle('eyes',!!eyes&&!on)}
+async function tint(){if(document.hidden||tint.b||!$('#fig'))return;tint.b=1;for(const s of [[1,90],[0,60],[1,90],[0,60],[1,700],[0,80],[1,60]])await (setIron(s[0]),wait(s[1]));setIron(0);tint.b=0}
+async function glint(){if(document.hidden||tint.b||!$('#fig'))return;tint.b=1;setIron(0,1);await wait(260);setIron(0,0);tint.b=0}
+let tintOn=0;function startTint(){if(tintOn)return;tintOn=1;setTimeout(tint,2000);setInterval(tint,6500);setTimeout(()=>setInterval(glint,7000),4000)}
 /* arranque */
 intro().catch(()=>{rescue()});
 </script></body></html>
